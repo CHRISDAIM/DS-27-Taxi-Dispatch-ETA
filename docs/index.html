@@ -1,0 +1,225 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content='width=device-width,initial-scale=1'><title>Operational validation</title><style>body{font:16px system-ui;background:#0c1727;color:#eef4ff;max-width:60rem;margin:2rem auto;padding:1rem}a{color:#7bd6e4}section,details{background:#172942;padding:1rem;margin:1rem 0;border-radius:.7rem}pre{overflow:auto;color:#b9d9ec;white-space:pre-wrap}summary{cursor:pointer;font-weight:bold}input,select{margin:0 .5em}</style><h1>Taxi Dispatch and ETA Estimator</h1><p>Completed pickups do not measure open requests, idle vehicles, supply deficits or surge.</p><a href='https://www.nyc.gov/site/tlc/about/tlc-trip-record-data.page'>Primary data and terms</a><details open><summary>decision</summary><pre>Show point ETA and historic pickup concentration; the report quantifies underestimation risk.</pre></details><details open><summary>data_sha256</summary><pre>{
+  &quot;yellow_tripdata_2025-01.parquet&quot;: &quot;9af277e4c0d3f9deb30644da822981e1e7df6af58313170fd3aa8a474485488a&quot;,
+  &quot;yellow_tripdata_2025-02.parquet&quot;: &quot;037cba555a73663f3a51a2c27816e40e3feb364769942bdf122b9da31e377bd3&quot;
+}</pre></details><details open><summary>validation</summary><pre>{
+  &quot;training_rows&quot;: 120000,
+  &quot;evaluation_rows&quot;: 100000,
+  &quot;eligible_february_rows&quot;: 3399311,
+  &quot;origin_destination_median&quot;: {
+    &quot;MAE_min&quot;: 4.326,
+    &quot;p90_absolute_error_min&quot;: 9.15,
+    &quot;underestimate_gt_5_min_share&quot;: 0.1856
+  },
+  &quot;boosted_regressor&quot;: {
+    &quot;MAE_min&quot;: 3.61,
+    &quot;p90_absolute_error_min&quot;: 7.572,
+    &quot;underestimate_gt_5_min_share&quot;: 0.15
+  },
+  &quot;evaluation_by_local_clock_hour&quot;: {
+    &quot;0&quot;: {
+      &quot;n&quot;: 3049,
+      &quot;MAE_min&quot;: 2.9,
+      &quot;p90_absolute_error_min&quot;: 6.082,
+      &quot;underestimate_gt_5_min_share&quot;: 0.1115
+    },
+    &quot;1&quot;: {
+      &quot;n&quot;: 2060,
+      &quot;MAE_min&quot;: 2.761,
+      &quot;p90_absolute_error_min&quot;: 5.749,
+      &quot;underestimate_gt_5_min_share&quot;: 0.1
+    },
+    &quot;2&quot;: {
+      &quot;n&quot;: 1313,
+      &quot;MAE_min&quot;: 2.66,
+      &quot;p90_absolute_error_min&quot;: 5.596,
+      &quot;underestimate_gt_5_min_share&quot;: 0.0845
+    },
+    &quot;3&quot;: {
+      &quot;n&quot;: 894,
+      &quot;MAE_min&quot;: 2.694,
+      &quot;p90_absolute_error_min&quot;: 5.514,
+      &quot;underestimate_gt_5_min_share&quot;: 0.0805
+    },
+    &quot;4&quot;: {
+      &quot;n&quot;: 623,
+      &quot;MAE_min&quot;: 2.977,
+      &quot;p90_absolute_error_min&quot;: 7.283,
+      &quot;underestimate_gt_5_min_share&quot;: 0.1091
+    },
+    &quot;5&quot;: {
+      &quot;n&quot;: 719,
+      &quot;MAE_min&quot;: 4.079,
+      &quot;p90_absolute_error_min&quot;: 8.169,
+      &quot;underestimate_gt_5_min_share&quot;: 0.1154
+    },
+    &quot;6&quot;: {
+      &quot;n&quot;: 1517,
+      &quot;MAE_min&quot;: 4.37,
+      &quot;p90_absolute_error_min&quot;: 9.194,
+      &quot;underestimate_gt_5_min_share&quot;: 0.1404
+    },
+    &quot;7&quot;: {
+      &quot;n&quot;: 2886,
+      &quot;MAE_min&quot;: 4.218,
+      &quot;p90_absolute_error_min&quot;: 8.736,
+      &quot;underestimate_gt_5_min_share&quot;: 0.1552
+    },
+    &quot;8&quot;: {
+      &quot;n&quot;: 3950,
+      &quot;MAE_min&quot;: 4.242,
+      &quot;p90_absolute_error_min&quot;: 8.835,
+      &quot;underestimate_gt_5_min_share&quot;: 0.162
+    },
+    &quot;9&quot;: {
+      &quot;n&quot;: 4218,
+      &quot;MAE_min&quot;: 3.91,
+      &quot;p90_absolute_error_min&quot;: 7.926,
+      &quot;underestimate_gt_5_min_share&quot;: 0.1529
+    },
+    &quot;10&quot;: {
+      &quot;n&quot;: 4336,
+      &quot;MAE_min&quot;: 3.883,
+      &quot;p90_absolute_error_min&quot;: 8.179,
+      &quot;underestimate_gt_5_min_share&quot;: 0.1654
+    },
+    &quot;11&quot;: {
+      &quot;n&quot;: 4444,
+      &quot;MAE_min&quot;: 3.929,
+      &quot;p90_absolute_error_min&quot;: 7.984,
+      &quot;underestimate_gt_5_min_share&quot;: 0.1591
+    },
+    &quot;12&quot;: {
+      &quot;n&quot;: 4978,
+      &quot;MAE_min&quot;: 3.834,
+      &quot;p90_absolute_error_min&quot;: 8.112,
+      &quot;underestimate_gt_5_min_share&quot;: 0.1593
+    },
+    &quot;13&quot;: {
+      &quot;n&quot;: 5133,
+      &quot;MAE_min&quot;: 3.847,
+      &quot;p90_absolute_error_min&quot;: 8.06,
+      &quot;underestimate_gt_5_min_share&quot;: 0.1658
+    },
+    &quot;14&quot;: {
+      &quot;n&quot;: 5549,
+      &quot;MAE_min&quot;: 4.046,
+      &quot;p90_absolute_error_min&quot;: 8.428,
+      &quot;underestimate_gt_5_min_share&quot;: 0.1689
+    },
+    &quot;15&quot;: {
+      &quot;n&quot;: 5938,
+      &quot;MAE_min&quot;: 4.013,
+      &quot;p90_absolute_error_min&quot;: 8.466,
+      &quot;underestimate_gt_5_min_share&quot;: 0.1765
+    },
+    &quot;16&quot;: {
+      &quot;n&quot;: 5711,
+      &quot;MAE_min&quot;: 4.153,
+      &quot;p90_absolute_error_min&quot;: 8.521,
+      &quot;underestimate_gt_5_min_share&quot;: 0.1665
+    },
+    &quot;17&quot;: {
+      &quot;n&quot;: 6659,
+      &quot;MAE_min&quot;: 3.719,
+      &quot;p90_absolute_error_min&quot;: 7.865,
+      &quot;underestimate_gt_5_min_share&quot;: 0.1649
+    },
+    &quot;18&quot;: {
+      &quot;n&quot;: 6995,
+      &quot;MAE_min&quot;: 3.349,
+      &quot;p90_absolute_error_min&quot;: 7.138,
+      &quot;underestimate_gt_5_min_share&quot;: 0.1421
+    },
+    &quot;19&quot;: {
+      &quot;n&quot;: 6175,
+      &quot;MAE_min&quot;: 3.277,
+      &quot;p90_absolute_error_min&quot;: 6.849,
+      &quot;underestimate_gt_5_min_share&quot;: 0.1367
+    },
+    &quot;20&quot;: {
+      &quot;n&quot;: 6203,
+      &quot;MAE_min&quot;: 3.191,
+      &quot;p90_absolute_error_min&quot;: 6.884,
+      &quot;underestimate_gt_5_min_share&quot;: 0.1482
+    },
+    &quot;21&quot;: {
+      &quot;n&quot;: 6351,
+      &quot;MAE_min&quot;: 3.172,
+      &quot;p90_absolute_error_min&quot;: 6.915,
+      &quot;underestimate_gt_5_min_share&quot;: 0.1452
+    },
+    &quot;22&quot;: {
+      &quot;n&quot;: 5918,
+      &quot;MAE_min&quot;: 3.11,
+      &quot;p90_absolute_error_min&quot;: 6.654,
+      &quot;underestimate_gt_5_min_share&quot;: 0.1338
+    },
+    &quot;23&quot;: {
+      &quot;n&quot;: 4381,
+      &quot;MAE_min&quot;: 3.164,
+      &quot;p90_absolute_error_min&quot;: 6.754,
+      &quot;underestimate_gt_5_min_share&quot;: 0.1367
+    }
+  }
+}</pre></details><details open><summary>zones</summary><pre>[
+  {
+    &quot;origin&quot;: 161,
+    &quot;hour&quot;: 18,
+    &quot;completed_pickups&quot;: 14950
+  },
+  {
+    &quot;origin&quot;: 161,
+    &quot;hour&quot;: 17,
+    &quot;completed_pickups&quot;: 14329
+  },
+  {
+    &quot;origin&quot;: 161,
+    &quot;hour&quot;: 20,
+    &quot;completed_pickups&quot;: 12904
+  },
+  {
+    &quot;origin&quot;: 161,
+    &quot;hour&quot;: 19,
+    &quot;completed_pickups&quot;: 12656
+  },
+  {
+    &quot;origin&quot;: 236,
+    &quot;hour&quot;: 15,
+    &quot;completed_pickups&quot;: 12038
+  },
+  {
+    &quot;origin&quot;: 230,
+    &quot;hour&quot;: 21,
+    &quot;completed_pickups&quot;: 11958
+  },
+  {
+    &quot;origin&quot;: 161,
+    &quot;hour&quot;: 21,
+    &quot;completed_pickups&quot;: 11872
+  },
+  {
+    &quot;origin&quot;: 237,
+    &quot;hour&quot;: 15,
+    &quot;completed_pickups&quot;: 11855
+  },
+  {
+    &quot;origin&quot;: 161,
+    &quot;hour&quot;: 16,
+    &quot;completed_pickups&quot;: 11715
+  },
+  {
+    &quot;origin&quot;: 237,
+    &quot;hour&quot;: 18,
+    &quot;completed_pickups&quot;: 11692
+  },
+  {
+    &quot;origin&quot;: 237,
+    &quot;hour&quot;: 14,
+    &quot;completed_pickups&quot;: 11565
+  },
+  {
+    &quot;origin&quot;: 237,
+    &quot;hour&quot;: 17,
+    &quot;completed_pickups&quot;: 11281
+  }
+]</pre></details></html>
